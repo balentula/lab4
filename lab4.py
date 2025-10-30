@@ -18,7 +18,7 @@ def cifradoDES(clave, vector, texto):
     cipher = DES.new(clave, DES.MODE_CBC, iv)
     texto_bytes = texto.encode('utf-8')
     cifrado = cipher.encrypt(pad(texto_bytes, DES.block_size))
-    print(cifrado.hex())
+    print("Cifrado de algoritmo DES3: ",cifrado.hex())
     return cifrado
 
 def cifradoDES3(clave, vector, texto):
@@ -29,7 +29,7 @@ def cifradoDES3(clave, vector, texto):
     cipher = DES3.new(clave, DES3.MODE_CBC, iv)
     texto_bytes = texto.encode('utf-8')
     cifrado = cipher.encrypt(pad(texto_bytes, DES3.block_size))
-    print(cifrado.hex())
+    print("Cifrado de algoritmo DES3: ",cifrado.hex())
     return cifrado
 
 def cifradoAES(clave, vector, texto):
@@ -40,7 +40,7 @@ def cifradoAES(clave, vector, texto):
     cipher = AES.new(clave, AES.MODE_CBC, iv)
     texto_bytes = texto.encode('utf-8')
     cifrado = cipher.encrypt(pad(texto_bytes, AES.block_size))
-    print(cifrado.hex())
+    print("Cifrado de algoritmo AES: ",cifrado.hex())
     return cifrado
 
 def descifradoDES(clave, vector, texto):
@@ -51,7 +51,7 @@ def descifradoDES(clave, vector, texto):
     cipher = DES.new(clave, DES.MODE_CBC, iv)
     texto_bytes = bytes.fromhex(texto)
     descifrado = unpad(cipher.decrypt(texto_bytes), DES.block_size)
-    print(descifrado.decode('utf-8'))
+    print("Descifrado de algoritmo DES: ",descifrado.decode('utf-8'))
 
 def descifradoDES3(clave, vector, texto):
     clave = ajustar_clave(clave, 24)
@@ -61,7 +61,7 @@ def descifradoDES3(clave, vector, texto):
     cipher = DES3.new(clave, DES3.MODE_CBC, iv)
     texto_bytes = bytes.fromhex(texto)
     descifrado = unpad(cipher.decrypt(texto_bytes), DES3.block_size)
-    print(descifrado.decode('utf-8'))
+    print("Descifrado de algoritmo DES3: ",descifrado.decode('utf-8'))
 
 def descifradoAES(clave, vector, texto):
     clave = ajustar_clave(clave, 32)
@@ -71,7 +71,7 @@ def descifradoAES(clave, vector, texto):
     cipher = AES.new(clave, AES.MODE_CBC, iv)
     texto_bytes = bytes.fromhex(texto)
     descifrado = unpad(cipher.decrypt(texto_bytes), AES.block_size)
-    print(descifrado.decode('utf-8'))
+    print("Descifrado de algoritmo AES: ",descifrado.decode('utf-8'))
 
 def main():
 
@@ -79,48 +79,23 @@ def main():
     vector = input("Ingrese el Vector de Inicialización: ")
     texto = input("Ingrese el texto a cifrar o descifrar: ")
 
-    print("\n¿Qué desea realizar?\n")
-    print("1. Proceso de cifrado.")
-    print("2. Proceso de descifrado.")
-    opcion = input("Seleccione una opción: ")
+    print("\n¿Qué algoritmo desea utilizar?\n")
+    print("1. Algoritmo DES.")
+    print("2. Algoritmo DES3.")
+    print("3. Algoritmo AES.")
+    algoritmo = input("Seleccione una opción: ")
 
-    if opcion == "1":
-        print("\n¿Qué algoritmo de cifrado desea utilizar?\n")
-        print("1. Cifrado DES.")
-        print("2. Cifrado DES3.")
-        print("3. Cifrado AES.")
-        algoritmo = input("Seleccione una opción: ")
+    if algoritmo == "1":
+        cifradoDES(clave, vector, texto)
+        descifradoDES(clave, vector, texto)
 
-        if algoritmo == "1":
-            cifradoDES(clave, vector, texto)
+    elif algoritmo == "2":
+        cifradoDES3(clave, vector, texto)
+        descifradoDES3(clave, vector, texto)
 
-        elif algoritmo == "2":
-            cifradoDES3(clave, vector, texto)
-
-        elif algoritmo == "3":
-            cifradoAES(clave, vector, texto)
-
-        else:
-            print("Opción no válida.")
-
-    elif opcion == "2":
-        print("\n¿Qué algoritmo de descifrado desea utilizar?\n")
-        print("1. Descifrado DES.")
-        print("2. Descifrado DES3.")
-        print("3. Descifrado AES.")
-        algoritmo = input("Seleccione una opción: ")
-
-        if algoritmo == "1":
-            descifradoDES(clave, vector, texto)
-
-        elif algoritmo == "2":
-            descifradoDES3(clave, vector, texto)
-
-        elif algoritmo == "3":
-            descifradoAES(clave, vector, texto)
-
-        else:
-            print("Opción no válida.")
+    elif algoritmo == "3":
+        cifradoAES(clave, vector, texto)
+        descifradoDES3(clave, vector, texto)
 
     else:
         print("Opción no válida.")
